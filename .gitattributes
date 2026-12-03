@@ -1,0 +1,5 @@
+# 统一行尾: 跨机器(Windows)提交时全部规范化, 避免 CRLF 噪音
+* text=auto
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

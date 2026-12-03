@@ -1,0 +1,8 @@
+# 阶段 1 起安装：pip install -r bot/requirements.txt
+mss>=9.0            # 屏幕捕获（窗口模式）
+opencv-python>=4.9  # 模板匹配 / 图像处理
+numpy
+Pillow
+pydirectinput       # 键鼠模拟（SendInput 级）
+PyYAML              # 任务脚本（可选 YAML 格式）
+# PaddleOCR          # OCR（对话/任务窗口），体积大，按需安装

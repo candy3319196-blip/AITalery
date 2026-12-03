@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行产物（每台机器本地生成，不进库）
+logs/*
+!logs/README.md
+wz_data/*.sqlite
+wz_data/*.sqlite-*
+wz_data/*.ndjson
+wz_data/out/
+inbox/*.json
+inbox/done/
+
+# 本机私有配置（机器相关，唯一需要每台机器单独填写的文件）
+bot/config.json
+
+# 截图样本（体积大，单独网盘/本地管理）
+assets/screenshots/
+
+# Node / WZ 解包工具
+tools/wz_import/node_modules/
+tools/wz_import/out/
+
+# 客户端与第三方源码(不进库: 版权+体积+许可)
+TaleryMS/
+TaleryMS*.zip
+tools/wz_import/MapleLib/
+tools/wz_import/MapleLib.zip
+
+# 编辑器/系统
+.vscode/
+.idea/
+Thumbs.db

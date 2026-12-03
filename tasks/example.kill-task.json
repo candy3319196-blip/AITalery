@@ -1,0 +1,10 @@
+{
+  "id": "example-kill-001",
+  "name": "示例：打绿水灵 50 只（占位，执行器阶段 1 起实现）",
+  "steps": [
+    { "op": "check", "condition": "map == '训练场I'" },
+    { "op": "buff", "skill": "常规增益", "when": "not buff_active" },
+    { "op": "kill", "mob": "绿水灵", "count": 50, "timeout": 600, "retry": 1, "on_fail": "stop" },
+    { "op": "rest", "seconds": 5 }
+  ]
+}

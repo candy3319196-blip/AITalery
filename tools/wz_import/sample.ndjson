@@ -1,0 +1,17 @@
+{"file":"Map","path":"Map/Map0/100000000.img/foothold/0/0/1","props":{"x1":0,"y1":0,"x2":400,"y2":0,"prev":0,"next":2}}
+{"file":"Map","path":"Map/Map0/100000000.img/foothold/0/0/2","props":{"x1":400,"y1":0,"x2":800,"y2":0,"prev":1,"next":0}}
+{"file":"Map","path":"Map/Map0/100000000.img/portal/0","props":{"pn":"sp","pt":0,"x":100,"y":0,"tm":0,"tn":""}}
+{"file":"Map","path":"Map/Map0/100000000.img/portal/1","props":{"pn":"to01","pt":2,"x":780,"y":0,"tm":104000000,"tn":"sp"}}
+{"file":"Map","path":"Map/Map0/100000000.img/life/0","props":{"type":"m","id":100100,"x":200,"y":0,"fh":1,"cy":0,"rx0":-300,"rx1":300,"mobTime":2000}}
+{"file":"Map","path":"Map/Map1/104000000.img/foothold/0/0/1","props":{"x1":0,"y1":0,"x2":600,"y2":0,"prev":0,"next":0}}
+{"file":"Map","path":"Map/Map1/104000000.img/portal/0","props":{"pn":"sp","pt":0,"x":50,"y":0,"tm":0,"tn":""}}
+{"file":"Map","path":"Map/Map1/104000000.img/portal/1","props":{"pn":"to00","pt":2,"x":20,"y":0,"tm":100000000,"tn":"to01"}}
+{"file":"Map","path":"Map/Map0/100000000.img/info/returnMap","props":{"_val":100000000}}
+{"file":"Mob","path":"Mob/0100100.img/info/level","props":{"_val":1}}
+{"file":"Mob","path":"Mob/0100100.img/info/maxHP","props":{"_val":8}}
+{"file":"Mob","path":"Mob/0100100.img/info/exp","props":{"_val":3}}
+{"file":"Skill","path":"Skill/100.img/skill/1000/common/maxLevel","props":{"_val":10}}
+{"file":"String","path":"String/Map.img/100000000/mapName","props":{"_val":"枫叶村"}}
+{"file":"String","path":"String/Map.img/104000000/streetName","props":{"_val":"维多利亚岛"}}
+{"file":"String","path":"String/Mob.img/100100/name","props":{"_val":"蜗牛"}}
+{"file":"String","path":"String/Skill.img/1000/name","props":{"_val":"三连击"}}

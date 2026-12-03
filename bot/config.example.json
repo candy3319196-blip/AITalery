@@ -1,0 +1,25 @@
+{
+  "game_window_title": "MapleStory",
+  "window_mode": "windowed",
+  "capture_fps": 10,
+  "screen_region": [0, 0, 0, 0],
+  "keys": {
+    "left": "Left",
+    "right": "Right",
+    "jump": "Alt",
+    "attack": "Ctrl",
+    "skill1": "Shift",
+    "pickup": "Z"
+  },
+  "dry_run": true,
+  "humanize": true,
+  "delay_range": [0.05, 0.18],
+  "inbox_dir": "inbox",
+  "logs_dir": "logs",
+  "status_file": "logs/status.json",
+  "safety": {
+    "hotkey_stop": "F12",
+    "auto_heal_hp": 60,
+    "auto_heal_mp": 20
+  }
+}
