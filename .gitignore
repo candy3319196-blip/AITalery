@@ -24,6 +24,9 @@ assets/screenshots/
 tools/wz_import/node_modules/
 tools/wz_import/out/
 
+# 本机专用工具(含凭据读取逻辑, 不进库)
+tools/git_push_gh.py
+
 # 客户端与第三方源码(不进库: 版权+体积+许可)
 TaleryMS/
 TaleryMS*.zip
