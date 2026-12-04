@@ -1,6 +1,9 @@
 """演示: 真实地图单图寻路(传送门A -> 传送门B 的平台序列)"""
 import sqlite3
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from bot.world.pathfind import build_from_rows, load_map
 

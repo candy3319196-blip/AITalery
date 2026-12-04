@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AI MapleStory 控制台{% endblock %}</title>
+<style>
+  :root { --bg:#111418; --fg:#d8dee6; --accent:#4da3ff; --card:#1a1f26; --line:#2a323c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; align-items:center; gap:16px; padding:10px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  header .logo { font-weight:700; color:var(--accent); }
+  nav a { color:var(--fg); text-decoration:none; margin-right:14px; padding:4px 6px; border-radius:4px; }
+  nav a:hover { background:#232a33; }
+  main { max-width: 1080px; margin: 20px auto; padding: 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:#9fb0c3; font-weight:600; }
+  input, select, textarea, button { background:#141a21; color:var(--fg); border:1px solid var(--line);
+    border-radius:5px; padding:8px 10px; font-size:14px; }
+  button { background:var(--accent); border:none; color:#06121f; font-weight:600; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  .err { color:#ff7b72; margin:8px 0; }
+  .mono { font-family: Consolas, monospace; font-size:13px; }
+  pre { background:#0c0f13; padding:12px; border-radius:6px; overflow:auto; max-height:60vh; }
+  .muted { color:#8b98a9; font-size:13px; }
+  label { display:block; margin:10px 0 4px; color:#9fb0c3; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:200px; }
+  {% block extra_css %}{% endblock %}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🍁 AI MapleStory 控制台</span>
+  <nav>
+    <a href="/tasks">任务</a>
+    <a href="/status">状态</a>
+    <a href="/logs">日志</a>
+  </nav>
+  <span style="flex:1"></span>
+  {% if user %}<span class="muted">{{ user }}</span> <a href="/logout">退出</a>{% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

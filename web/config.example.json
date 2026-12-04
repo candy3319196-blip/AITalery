@@ -1,0 +1,5 @@
+{
+  "password": "admin",
+  "secret": "请改成随机字符串",
+  "_说明": "本文件是本机私有配置, 不进 git; 部署时务必修改 password 与 secret"
+}

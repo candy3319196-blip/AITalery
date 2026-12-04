@@ -18,6 +18,7 @@ inbox/done/
 
 # 本机私有配置（机器相关，唯一需要每台机器单独填写的文件）
 bot/config.json
+web/config.json
 
 # 截图样本（体积大，单独网盘/本地管理）
 assets/screenshots/

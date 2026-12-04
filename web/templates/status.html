@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}状态 - AI MapleStory 控制台{% endblock %}
+{% block extra_css %} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;} .stat{background:#0c0f13;border:1px solid var(--line);border-radius:6px;padding:12px;} .stat b{font-size:22px;color:var(--accent);} {% endblock %}
+{% block content %}
+<div class="card">
+  <h2>📚 知识库</h2>
+  <div class="grid">
+    {% for k, v in db_stats.items() %}
+    <div class="stat"><b>{{ v }}</b><div class="muted">{{ k }}</div></div>
+    {% endfor %}
+  </div>
+</div>
+<div class="card">
+  <h2>🤖 机器人状态 (logs/status.json)</h2>
+  {% if status %}
+    <pre>{{ status }}</pre>
+  {% else %}
+    <p class="muted">暂无 status.json —— bot 运行后这里会显示心跳/当前地图/任务进度。</p>
+  {% endif %}
+</div>
+{% endblock %}

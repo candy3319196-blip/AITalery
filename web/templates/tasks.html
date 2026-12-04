@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}任务 - AI MapleStory 控制台{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>➕ 新任务</h2>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <form method="post" action="/tasks">
+    <div class="row">
+      <div>
+        <label>任务名</label>
+        <input name="name" placeholder="如: 刷绿水灵30分钟" style="width:100%">
+      </div>
+      <div>
+        <label>类型</label>
+        <select name="task_type" style="width:100%">
+          {% for t in task_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <label>参数(JSON, 可留空)</label>
+    <textarea name="params_json" rows="4" placeholder='{"map": 104040000, "mob": "Pig", "count": 50}' style="width:100%"></textarea>
+    <div style="margin-top:12px"><button type="submit">下发到 inbox</button></div>
+  </form>
+  <p class="muted">任务写入 inbox/, 机器人主循环自动拾取执行(半自动: 异常停下等人工)。</p>
+</div>
+
+<div class="card">
+  <h2>📋 待执行 ({{ pending|length }})</h2>
+  <table>
+    <tr><th>任务</th><th>类型</th><th>参数</th><th>操作</th></tr>
+    {% for t in pending %}
+    <tr>
+      <td>{{ t.name }}</td>
+      <td>{{ t.data.get('type') }}</td>
+      <td class="mono" style="max-width:360px;overflow:hidden;text-overflow:ellipsis">{{ t.data.get('params') }}</td>
+      <td>
+        <form method="post" action="/tasks/{{ t.name }}/cancel" style="display:inline">
+          <button type="submit" style="background:#5a3a3a;color:#ffd7d5">取消</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="4" class="muted">暂无待执行任务</td></tr>{% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2>🗄 最近完成 ({{ done|length }})</h2>
+  <table>
+    <tr><th>任务</th><th>类型</th><th>完成时间</th></tr>
+    {% for t in done %}
+    <tr><td>{{ t.name }}</td><td>{{ t.data.get('type') }}</td>
+        <td class="muted">{{ t.data.get('finished_at', '-') }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">暂无记录</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}日志 - AI MapleStory 控制台{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>📜 最新日志尾</h2>
+  {% if log_file %}<p class="muted">文件: {{ log_file }} (最近 80 行, 页面自动刷新)</p>
+  <meta http-equiv="refresh" content="5">
+  {% endif %}
+  <pre class="mono">{% for l in lines %}{{ l }}
+{% endfor %}{% if not lines %}暂无日志{% endif %}</pre>
+</div>
+{% endblock %}

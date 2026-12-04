@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}登录 - AI MapleStory 控制台{% endblock %}
+{% block content %}
+<div class="card" style="max-width:360px;margin:80px auto;">
+  <h2>登录</h2>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <form method="post" action="/login">
+    <label>密码</label>
+    <input type="password" name="password" autofocus style="width:100%">
+    <div style="margin-top:14px"><button type="submit" style="width:100%">登 录</button></div>
+  </form>
+  <p class="muted" style="margin-top:14px">密码配置在 web/config.json(本机文件, 不进 git)</p>
+</div>
+{% endblock %}
