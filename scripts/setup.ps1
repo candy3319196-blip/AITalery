@@ -1,4 +1,4 @@
-# 环境引导脚本：新机器 clone 仓库后运行一次即可就绪
+﻿# 环境引导脚本：新机器 clone 仓库后运行一次即可就绪
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root

@@ -29,6 +29,7 @@ logs/                 运行日志、status.json、告警与回放
 ## 快速开始（占位）
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File scripts\selfcheck.ps1   # 新机器一键自检+装依赖
 python bot/main.py                                  # dry-run：扫描 inbox 并执行第一个任务
 python bot/main.py --task tasks\example.kill-task.json  # 直接执行指定任务
 python -m unittest discover -s tests -v             # 跑单元测试
@@ -36,12 +37,16 @@ python -m unittest discover -s tests -v             # 跑单元测试
 
 - 当前默认 **dry-run**：动作只记录不发出；`--live` 才真实按键（需先 `pip install -r bot/requirements.txt`）。
 - 任务脚本格式见 [docs/任务DSL设计.md](docs/任务DSL设计.md)；执行器已实现 check/wait/rest/use/buff/kill，其余 op 阶段 2+ 接入。
+- Web 控制台：`pip install -r web/requirements.txt && python -m web.app` → http://本机IP:8800（远程访问走 Tailscale，见 [docs/云端部署与Web控制台.md](docs/云端部署与Web控制台.md)）。
 
 ## 核心文档
 
 - [docs/蓝皮书.md](docs/蓝皮书.md) — 总体设计
+- [蓝皮书_冒险岛AI智能体.md](蓝皮书_冒险岛AI智能体.md) — 蓝皮书 v2.0(含调研/选型/路线图)
+- [docs/进度快照.md](docs/进度快照.md) — 当前进度与恢复清单(换机器必看)
+- [docs/云端部署与Web控制台.md](docs/云端部署与Web控制台.md) — 家里机器当私有云 + 远程安排任务
 - [docs/阶段0信息清单.md](docs/阶段0信息清单.md) — 需要用户提供什么
 - [docs/任务DSL设计.md](docs/任务DSL设计.md) — 任务脚本格式
 - [docs/WZ数据设计.md](docs/WZ数据设计.md) — WZ 数据资产表结构
-- [docs/知识库/v083官方基线.md](docs/知识库/v083官方基线.md) — 官方基线参考（待核对）
+- [docs/知识库/](docs/知识库/) — 服务器规则 / 客户端数据解析 / 跑环任务 / Boss档案模板
 - [inbox/README.md](inbox/README.md) — 半自动指挥通道契约

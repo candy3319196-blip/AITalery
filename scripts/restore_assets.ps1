@@ -1,4 +1,4 @@
-# 从 zip 恢复数据资产(多机搬运用)
+﻿# 从 zip 恢复数据资产(多机搬运用)
 # 用法: powershell -File scripts\restore_assets.ps1 <zip路径>
 param(
   [Parameter(Mandatory=$true)][string]$Zip
