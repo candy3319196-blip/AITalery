@@ -11,6 +11,8 @@ wz_data/*.sqlite
 wz_data/*.sqlite-*
 wz_data/*.ndjson
 wz_data/out/
+wz_data/skip_404.txt
+wz_data/skip_404_mobs.txt
 inbox/*.json
 inbox/done/
 
@@ -19,6 +21,10 @@ bot/config.json
 
 # 截图样本（体积大，单独网盘/本地管理）
 assets/screenshots/
+assets/maps/
+assets/minimaps/
+assets/renders/
+assets/mobs/
 
 # Node / WZ 解包工具
 tools/wz_import/node_modules/
@@ -32,6 +38,7 @@ TaleryMS/
 TaleryMS*.zip
 tools/wz_import/MapleLib/
 tools/wz_import/MapleLib.zip
+tools/wz_import/HeavenMS/
 
 # 编辑器/系统
 .vscode/

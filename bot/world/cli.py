@@ -6,8 +6,10 @@
   py -m bot.world.cli portals <map_id>         传送门列表
   py -m bot.world.cli life <map_id> [m|n]      刷怪点/NPC
   py -m bot.world.cli mob <mob_id>             怪物属性
+  py -m bot.world.cli mob-maps <mob_id>        怪物出没地图
   py -m bot.world.cli mobs-on <map_id>         该图有哪些怪(属性)
   py -m bot.world.cli route <from> <to>        跨图路线(传送门序列)
+  py -m bot.world.cli path <map_id> <fh_a> <fh_b>  单图寻路(平台序列+动作)
   py -m bot.world.cli search-map <关键词>      按地图名检索
   py -m bot.world.cli search-mob <关键词>      按怪物名检索
 """
@@ -104,6 +106,32 @@ def cmd_search(db, args, table, id_col):
         print("无结果")
 
 
+def cmd_mob_maps(db, args):
+    rows = db.execute(
+        "SELECT m.map_id, mp.name, mp.street FROM mob_maps m"
+        " LEFT JOIN maps mp ON mp.map_id=m.map_id WHERE m.mob_id=? ORDER BY m.map_id",
+        (args.id,)).fetchall()
+    if not rows:
+        print("(无出没记录)")
+    for r in rows:
+        print(f"  {r[0]} {r[1] or ''} [{r[2] or ''}]")
+
+
+def cmd_path(db, args):
+    from bot.world.pathfind import build_from_rows, load_map
+    fhs, ropes, ladders = load_map(db, args.id)
+    if not fhs:
+        sys.exit(f"地图 {args.id} 无平台数据")
+    g = build_from_rows(fhs, ropes=ropes, ladders=ladders)
+    path = g.plan(args.frm, args.to)
+    if not path:
+        print("不可达")
+        return
+    for s in path:
+        fh = g.fhs[s.fh]
+        print(f"  fh={s.fh} ({fh.x1},{fh.y1})-({fh.x2},{fh.y2})  [{s.action}]")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=None, help="sqlite 路径, 默认 wz_data/maple.sqlite")
@@ -113,8 +141,10 @@ def main():
     p = sub.add_parser("portals"); p.add_argument("id", type=int)
     p = sub.add_parser("life"); p.add_argument("id", type=int); p.add_argument("kind", nargs="?", default="m")
     p = sub.add_parser("mob"); p.add_argument("id", type=int)
+    p = sub.add_parser("mob-maps"); p.add_argument("id", type=int)
     p = sub.add_parser("mobs-on"); p.add_argument("id", type=int)
     p = sub.add_parser("route"); p.add_argument("frm", type=int); p.add_argument("to", type=int)
+    p = sub.add_parser("path"); p.add_argument("id", type=int); p.add_argument("frm", type=int); p.add_argument("to", type=int)
     p = sub.add_parser("search-map"); p.add_argument("kw")
     p = sub.add_parser("search-mob"); p.add_argument("kw")
     args = ap.parse_args()
@@ -125,6 +155,7 @@ def main():
     dispatch = {
         "stats": cmd_stats, "map": cmd_map, "portals": cmd_portals,
         "life": cmd_life, "mob": cmd_mob, "mobs-on": cmd_mobs_on, "route": cmd_route,
+        "path": cmd_path, "mob-maps": cmd_mob_maps,
         "search-map": lambda d, a: cmd_search(d, a, "maps", "map_id"),
         "search-mob": lambda d, a: cmd_search(d, a, "mobs", "mob_id"),
     }

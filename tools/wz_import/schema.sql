@@ -53,6 +53,13 @@ CREATE TABLE IF NOT EXISTS mobs (
   undead INTEGER, boss INTEGER
 );
 
+-- 怪物出没地图(foundAt, 无坐标; 坐标版在 life 表)
+CREATE TABLE IF NOT EXISTS mob_maps (
+  mob_id INTEGER, map_id INTEGER,
+  PRIMARY KEY (mob_id, map_id)
+);
+CREATE INDEX IF NOT EXISTS idx_mob_maps_map ON mob_maps(map_id);
+
 CREATE TABLE IF NOT EXISTS npcs (
   npc_id INTEGER PRIMARY KEY, name TEXT
 );
